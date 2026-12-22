@@ -6,6 +6,8 @@ const envSchema = z.object({
   VISUAL_CROSSING_TIMEOUT_MS: z.coerce.number().default(5000),
   REDIS_URL: z.string().default("redis://localhost:6379"),
   CACHE_TTL_SECONDS: z.coerce.number().int().positive().default(1800),
+  RATE_LIMIT_MAX: z.coerce.number().int().positive().default(30),
+  RATE_LIMIT_WINDOW_SECONDS: z.coerce.number().int().positive().default(60),
 });
 
 const parsed = envSchema.safeParse(process.env);
