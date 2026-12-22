@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
-import { fetchWeather } from "./visual-crossing.js";
+import { getWeather } from "./service.js";
 
 const citySchema = z
   .string()
@@ -22,5 +22,6 @@ weatherRouter.get("/:city", async (req, res) => {
     return;
   }
 
-  res.json(await fetchWeather(parsed.data));
+  const { weather, cache } = await getWeather(parsed.data);
+  res.set("X-Cache", cache).json(weather);
 });
