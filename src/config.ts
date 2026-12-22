@@ -1,0 +1,18 @@
+import { z } from "zod";
+
+const envSchema = z.object({
+  PORT: z.coerce.number().default(3000),
+  VISUAL_CROSSING_API_KEY: z.string().min(1),
+  VISUAL_CROSSING_TIMEOUT_MS: z.coerce.number().default(5000),
+});
+
+const parsed = envSchema.safeParse(process.env);
+if (!parsed.success) {
+  console.error(
+    "Biến môi trường không hợp lệ:",
+    z.flattenError(parsed.error).fieldErrors,
+  );
+  process.exit(1);
+}
+
+export const config = parsed.data;
