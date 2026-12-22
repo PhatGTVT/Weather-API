@@ -4,6 +4,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().default(3000),
   VISUAL_CROSSING_API_KEY: z.string().min(1),
   VISUAL_CROSSING_TIMEOUT_MS: z.coerce.number().default(5000),
+  REDIS_URL: z.string().default("redis://localhost:6379"),
+  CACHE_TTL_SECONDS: z.coerce.number().int().positive().default(1800),
 });
 
 const parsed = envSchema.safeParse(process.env);
