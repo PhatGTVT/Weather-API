@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler } from "express";
 import { HttpError } from "./http-error.js";
+import { weatherLimiter } from "./rate-limit.js";
 import { weatherRouter } from "./weather/routes.js";
 
 export const app = express();
@@ -8,7 +9,7 @@ app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/weather", weatherRouter);
+app.use("/weather", weatherLimiter, weatherRouter);
 
 app.use((_req, res) => {
   res.status(404).json({
