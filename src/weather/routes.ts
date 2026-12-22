@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
-import type { Weather } from "./types.js";
+import { fetchWeather } from "./visual-crossing.js";
 
 const citySchema = z
   .string()
@@ -10,7 +10,7 @@ const citySchema = z
 
 export const weatherRouter = Router();
 
-weatherRouter.get("/:city", (req, res) => {
+weatherRouter.get("/:city", async (req, res) => {
   const parsed = citySchema.safeParse(req.params.city);
   if (!parsed.success) {
     res.status(400).json({
@@ -22,11 +22,5 @@ weatherRouter.get("/:city", (req, res) => {
     return;
   }
 
-  const weather: Weather = {
-    city: parsed.data,
-    temperatureC: 30,
-    humidity: 70,
-    description: "Trời nắng nhẹ",
-  };
-  res.json(weather);
+  res.json(await fetchWeather(parsed.data));
 });

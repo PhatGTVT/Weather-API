@@ -1,10 +1,9 @@
 import { app } from "./app.js";
+import { config } from "./config.js";
 
-const port = Number(process.env.PORT ?? 3000);
-
-app.listen(port, (error) => {
+app.listen(config.PORT, (error) => {
   if (error) {
     throw error;
   }
-  console.log(`Server listening on http://localhost:${port}`);
+  console.log(`Server listening on http://localhost:${config.PORT}`);
 });
