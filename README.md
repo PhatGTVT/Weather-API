@@ -20,15 +20,11 @@ File `.env` không được commit.
 | Biến                         | Bắt buộc | Mặc định                 | Ý nghĩa                                            |
 | ---------------------------- | -------- | ------------------------ | -------------------------------------------------- |
 | `PORT`                       | Không    | `3000`                   | Cổng server lắng nghe                              |
-| `VISUAL_CROSSING_API_KEY`    | Có       | không có                 | API key lấy ở visualcrossing.com. Thiếu            |
-|                              |          |                          | thì server dừng ngay lúc khởi động                 |
-| `VISUAL_CROSSING_TIMEOUT_MS` | Không    | `5000`                   | Thời gian tối đa chờ Visual Crossing               |
-|                              |          |                          | (mili giây). Quá hạn thì trả `504`                 |
+| `VISUAL_CROSSING_API_KEY`    | Có       | không có                 | API key lấy ở visualcrossing.com. Thiếu thì server dừng ngay lúc khởi động|
+| `VISUAL_CROSSING_TIMEOUT_MS` | Không    | `5000`                   | Thời gian tối đa chờ Visual Crossing(mili giây). Quá hạn thì trả `504`    |
 | `REDIS_URL`                  | Không    | `redis://localhost:6379` | Địa chỉ Redis dùng làm cache                       |
-| `CACHE_TTL_SECONDS`          | Không    | `1800`                   | Thời gian một kết quả sống trong cache (giây).     |
-|                              |          |                          | Hết hạn thì Redis tự xoá                           |
-| `RATE_LIMIT_MAX`             | Không    | `30`                     | Số request tối đa của mỗi IP trong một khoảng thời |
-|                              |          |                          | gian. Vượt thì trả `429`                           |
+| `CACHE_TTL_SECONDS`          | Không    | `1800`                   | Thời gian một kết quả sống trong cache (giây).  Hết hạn thì Redis tự xoá  |
+| `RATE_LIMIT_MAX`             | Không    | `30`                     | Số request tối đa của mỗi IP trong một khoảng thời gian. Vượt thì trả `429`|
 | `RATE_LIMIT_WINDOW_SECONDS`  | Không    | `60`                     | Độ dài khoảng thời gian tính giới hạn (giây)       |
 
 ## API
@@ -94,4 +90,4 @@ dùng TTL dài hơn.
 
 | Chặng | Ngày bắt đầu | Ngày qua   | Số ngày thật | Số lần làm lại | Người chốt |
 | ----- | ------------ | ---------- | ------------ | -------------- | ---------- |
-| 4     | 2026-12-22   | 2026-12-22 | 1            |                |            |
+| 4     | 2026-12-22   |            |              |                |            |
